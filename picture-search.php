@@ -8,7 +8,7 @@
  * Author URI: 
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: gallery-search
+ * Text Domain: picture-search
  * Domain Path: /languages
  *
  * This program is free software; you can redistribute it and/or modify
@@ -30,14 +30,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GALLERY_SEARCH_VERSION', '2.0.4' );
-define( 'GALLERY_SEARCH_PATH', plugin_dir_path( __FILE__ ) );
-define( 'GALLERY_SEARCH_URL', plugin_dir_url( __FILE__ ) );
-define( 'FOOGALLERY_SEARCH_VERSION', GALLERY_SEARCH_VERSION );
-define( 'FOOGALLERY_SEARCH_PATH', GALLERY_SEARCH_PATH );
-define( 'FOOGALLERY_SEARCH_URL', GALLERY_SEARCH_URL );
+define( 'PICTURE_SEARCH_VERSION', '2.0.4' );
+define( 'PICTURE_SEARCH_PATH', plugin_dir_path( __FILE__ ) );
+define( 'PICTURE_SEARCH_URL', plugin_dir_url( __FILE__ ) );
 
-class Gallery_Search_Plugin {
+class Picture_Search_Plugin {
 	private static $instance = null;
 
 	public static function get_instance() {
@@ -64,7 +61,7 @@ class Gallery_Search_Plugin {
 		}
 
 		wp_die(
-			esc_html__( 'PictureSearch for FooGallery requires FooGallery to be installed before it can be activated.', 'gallery-search' ),
+			esc_html__( 'PictureSearch for FooGallery requires FooGallery to be installed before it can be activated.', 'picture-search' ),
 			'',
 			array( 'back_link' => true )
 		);
@@ -80,7 +77,7 @@ class Gallery_Search_Plugin {
 	}
 
 	private function includes() {
-		require_once GALLERY_SEARCH_PATH . 'includes/class-gallery-search.php';
+		require_once PICTURE_SEARCH_PATH . 'includes/class-picture-search.php';
 	}
 
 	private function hooks() {
@@ -96,8 +93,9 @@ class Gallery_Search_Plugin {
 	}
 
 	public function register_search_shortcode() {
-		add_shortcode( 'gallery_search', array( Gallery_Search::get_instance(), 'render_search_form' ) );
-		add_shortcode( 'foogallery_search', array( Gallery_Search::get_instance(), 'render_search_form' ) );
+		add_shortcode( 'picture_search', array( Picture_Search::get_instance(), 'render_search_form' ) );
+		add_shortcode( 'gallery_search', array( Picture_Search::get_instance(), 'render_search_form' ) );
+		add_shortcode( 'foogallery_search', array( Picture_Search::get_instance(), 'render_search_form' ) );
 	}
 
 	public function handle_gallery_redirect() {
@@ -157,16 +155,15 @@ class Gallery_Search_Plugin {
 	private function cached_query( $type, $args, $callback ) {
 		$key    = $type . ':' . md5( serialize( array(
 			$args,
-			wp_cache_get_last_changed( 'posts' ),
-			wp_cache_get_last_changed( 'gallery-search-query' ),
+			wp_cache_get_last_changed( 'picture-search-query' ),
 		) ) );
-		$cached = wp_cache_get( $key, 'gallery-search-query' );
+		$cached = wp_cache_get( $key, 'picture-search-query' );
 		if ( is_array( $cached ) && array_key_exists( 'value', $cached ) ) {
 			return $cached['value'];
 		}
 
 		$value = $callback();
-		wp_cache_set( $key, array( 'value' => $value ), 'gallery-search-query' );
+		wp_cache_set( $key, array( 'value' => $value ), 'picture-search-query' );
 		return $value;
 	}
 
@@ -247,19 +244,20 @@ class Gallery_Search_Plugin {
 	}
 
 	public function enqueue_scripts() {
-		wp_enqueue_script( 'foogallery-search', GALLERY_SEARCH_URL . 'assets/js/gallery-search.js', array( 'jquery' ), GALLERY_SEARCH_VERSION, true );
+		wp_enqueue_script( 'picture-search', PICTURE_SEARCH_URL . 'assets/js/picture-search.js', array( 'jquery' ), PICTURE_SEARCH_VERSION, true );
 		$strings = array(
 			/* translators: %s: gallery ID. */
-			'galleryNotInitialized' => __( 'FooGallery did not initialize for gallery: %s', 'gallery-search' ),
+			'galleryNotInitialized' => __( 'FooGallery did not initialize for gallery: %s', 'picture-search' ),
 			/* translators: %s: gallery ID. */
-			'galleryNotFound'       => __( 'Gallery not found with ID: %s', 'gallery-search' ),
-			'noImagesFound'         => __( 'No images found in gallery', 'gallery-search' ),
+			'galleryNotFound'       => __( 'Gallery not found with ID: %s', 'picture-search' ),
+			'noImagesFound'         => __( 'No images found in gallery', 'picture-search' ),
 			/* translators: %s: image index. */
-			'imageNotFound'         => __( 'Image not found at index: %s', 'gallery-search' ),
+			'imageNotFound'         => __( 'Image not found at index: %s', 'picture-search' ),
 		);
-		wp_localize_script( 'foogallery-search', 'GallerySearchL10n', $strings );
-		wp_localize_script( 'foogallery-search', 'FooGallerySearchL10n', $strings );
-		wp_enqueue_style( 'foogallery-search', GALLERY_SEARCH_URL . 'assets/css/gallery-search.css', array(), GALLERY_SEARCH_VERSION );
+		wp_localize_script( 'picture-search', 'PictureSearchL10n', $strings );
+		wp_localize_script( 'picture-search', 'GallerySearchL10n', $strings );
+		wp_localize_script( 'picture-search', 'FooGallerySearchL10n', $strings );
+		wp_enqueue_style( 'picture-search', PICTURE_SEARCH_URL . 'assets/css/picture-search.css', array(), PICTURE_SEARCH_VERSION );
 	}
 
 	public function modify_gallery_search_link( $permalink, $post ) {
@@ -417,16 +415,15 @@ class Gallery_Search_Plugin {
 					)";
 				}
 				
-				$gallery_search = " OR (
+				$picture_search = " OR (
 					{$wpdb->posts}.post_type IN ( 'foogallery', 'foogallery_album' )
 					AND {$wpdb->posts}.post_status = 'publish'
 					AND (" . $gallery_conditions . ")
 				)";
 
-				$where .= $gallery_search;
+				$where .= $picture_search;
 
-				// Store matching galleries and attachments in transient for later retrieval
-				$search_cache_key = 'foogallery_search_' . md5( $search_query );
+				$search_cache_key = 'picture_search_' . md5( $search_query );
 				set_transient( $search_cache_key, $matching_attachments, 10 );
 			}
 		}
@@ -521,11 +518,12 @@ class Gallery_Search_Plugin {
 	public function missing_foogallery_notice() {
 		?>
 		<div class="notice notice-error is-dismissible">
-			<p><?php esc_html_e( 'PictureSearch for FooGallery requires the FooGallery plugin to be installed and activated.', 'gallery-search' ); ?></p>
+			<p><?php esc_html_e( 'PictureSearch for FooGallery requires the FooGallery plugin to be installed and activated.', 'picture-search' ); ?></p>
 		</div>
 		<?php
 	}
 }
 
-class_alias( 'Gallery_Search_Plugin', 'FooGallery_Search_Plugin' );
-Gallery_Search_Plugin::get_instance();
+class_alias( 'Picture_Search_Plugin', 'Gallery_Search_Plugin' );
+class_alias( 'Picture_Search_Plugin', 'FooGallery_Search_Plugin' );
+Picture_Search_Plugin::get_instance();

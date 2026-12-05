@@ -98,7 +98,7 @@ function fail_test( $message ) {
 	exit( 1 );
 }
 $GLOBALS['cache_version'] = 0;
-require dirname( __DIR__ ) . '/gallery-search.php';
+require dirname( __DIR__ ) . '/picture-search.php';
 $wpdb = new TestDB();
 $plugin = Gallery_Search_Plugin::get_instance();
 $plugin->init();

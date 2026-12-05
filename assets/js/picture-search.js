@@ -1,7 +1,7 @@
 /**
  * PictureSearch for FooGallery JavaScript
  *
- * @package Gallery_Search
+ * @package Picture_Search
  */
 
 ( function() {
@@ -18,7 +18,7 @@
 	 * Initialize FooPictureSearch for FooGallery functionality
 	 */
 	function initGallerySearch() {
-		const searchForms = document.querySelectorAll( '.gallery-search-form, .foogallery-search-form' );
+		const searchForms = document.querySelectorAll( '.picture-search-form' );
 
 		searchForms.forEach( function( form ) {
 			attachFormHandlers( form );
@@ -52,7 +52,7 @@
 				openGalleryImage( galleryId, imageIndex );
 			} else if ( attempts >= maxAttempts ) {
 				clearInterval( checkInterval );
-				console.warn( window.GallerySearchL10n.galleryNotInitialized, galleryId );
+				console.warn( ( window.PictureSearchL10n || window.GallerySearchL10n ).galleryNotInitialized, galleryId );
 			}
 		}, 100 );
 	}
@@ -67,7 +67,7 @@
 		const gallery = document.getElementById( 'foogallery-gallery-' + galleryId );
 
 		if ( ! gallery ) {
-			console.warn( window.GallerySearchL10n.galleryNotFound, galleryId );
+			console.warn( ( window.PictureSearchL10n || window.GallerySearchL10n ).galleryNotFound, galleryId );
 			return;
 		}
 
@@ -75,7 +75,7 @@
 		const images = gallery.querySelectorAll( '.fg-item a.foogallery-thumb' );
 
 		if ( images.length === 0 ) {
-			console.warn( window.GallerySearchL10n.noImagesFound );
+			console.warn( ( window.PictureSearchL10n || window.GallerySearchL10n ).noImagesFound );
 			return;
 		}
 
@@ -83,7 +83,7 @@
 		const imageElement = images[ Number( imageIndex ) ];
 
 		if ( ! imageElement ) {
-			console.warn( window.GallerySearchL10n.imageNotFound, imageIndex );
+			console.warn( ( window.PictureSearchL10n || window.GallerySearchL10n ).imageNotFound, imageIndex );
 			return;
 		}
 
@@ -96,7 +96,7 @@
 	 * @param {HTMLElement} form The search form element
 	 */
 	function attachFormHandlers( form ) {
-		const input = form.querySelector( '.gallery-search-input, .foogallery-search-input' );
+		const input = form.querySelector( '.picture-search-input' );
 
 		if ( ! input ) {
 			return;
@@ -135,10 +135,11 @@
 	}
 
 	// Expose to window for custom implementations
-	window.GallerySearch = {
+	window.PictureSearch = {
 		init: initGallerySearch,
 		attachFormHandlers: attachFormHandlers,
 		openGalleryImage: openGalleryImage
 	};
-	window.FooGallerySearch = window.GallerySearch;
+	window.GallerySearch = window.PictureSearch;
+	window.FooGallerySearch = window.PictureSearch;
 } )();

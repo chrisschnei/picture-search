@@ -61,7 +61,7 @@ missing, WordPress will show an activation error.
 ### Method 2: Manual Installation via FTP
 
 1. Extract the plugin ZIP file
-2. Upload the `gallery-search` directory to `/wp-content/plugins/` via FTP
+2. Upload the `picture-search` directory to `/wp-content/plugins/` via FTP
 3. Log in to your WordPress admin panel
 4. Navigate to **Plugins**
 5. Find "PictureSearch for FooGallery" and click **Activate**
@@ -69,19 +69,9 @@ missing, WordPress will show an activation error.
 ### Method 3: Command Line (WP-CLI)
 
 ```bash
-wp plugin install /path/to/gallery-search.zip
-wp plugin activate gallery-search
+wp plugin install /path/to/picture-search.zip
+wp plugin activate picture-search
 ```
-
-### Upgrading from an earlier release
-
-The main plugin file has been renamed. WordPress identifies active plugins by
-their file path, so deactivate the previous version, replace it with this
-version, and activate PictureSearch for FooGallery again. Remove the old plugin files rather
-than leaving both versions installed. Existing search shortcodes, gallery
-links, CSS classes, script handles, and PHP class names remain supported.
-The translation text domain is now `gallery-search`; update any custom
-translation overrides accordingly.
 
 ## Usage
 
@@ -122,13 +112,6 @@ Include the search form shortcode in your templates or pages:
 
 This displays a dedicated search form for galleries. The legacy
 `[foogallery_search]` shortcode remains supported.
-
-### Languages
-
-The plugin uses the WordPress site or user language. English is the default;
-German translations are included for Germany, Austria, Switzerland, and
-the formal German locale.
-The German `.mo` files are compiled from `languages/gallery-search-de_DE.po`.
 
 ## How the Plugin Works
 
@@ -218,14 +201,14 @@ do_action( 'foogallery_search_after_query', $results );
 ### Get PictureSearch for FooGallery Results Programmatically
 
 ```php
-$gallery_search = Gallery_Search::get_instance();
-$results = $gallery_search->get_gallery_search_results( 'search term' );
+$picture_search = Picture_Search::get_instance();
+$results = $picture_search->get_picture_search_results( 'search term' );
 
 foreach ( $results as $gallery ) {
     echo 'Gallery: ' . $gallery->post_title;
-    $matching_images = $gallery_search->get_matching_images(
-        $gallery->ID, 
-        'search term' 
+    $matching_images = $picture_search->get_matching_images(
+        $gallery->ID,
+        'search term'
     );
     foreach ( $matching_images as $image ) {
         echo 'Matching field: ' . $image->meta_key;
@@ -245,13 +228,13 @@ This plugin follows:
 ### File Structure
 
 ```
-gallery-search/
-├── gallery-search.php             # Main plugin file
+picture-search/
+├── picture-search.php             # Main plugin file
 ├── includes/
-│   └── class-gallery-search.php   # Main search class
+│   └── class-picture-search.php   # Main search class
 ├── assets/
 │   └── js/
-│       └── gallery-search.js      # JavaScript
+│       └── picture-search.js      # JavaScript
 ├── LICENSE                         # GPL v2 License
 ├── README.md                       # This file
 └── languages/                      # Translation files

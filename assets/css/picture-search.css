@@ -1,23 +1,20 @@
 /**
  * PictureSearch for FooGallery Styling
  *
- * @package Gallery_Search
+ * @package Picture_Search
  */
 
-.gallery-search-form,
-.foogallery-search-form {
+.picture-search-form {
 	margin: 1rem 0;
 }
 
-.gallery-search-wrapper,
-.foogallery-search-wrapper {
+.picture-search-wrapper {
 	display: flex;
 	gap: 0.5rem;
 	flex-wrap: wrap;
 }
 
-.gallery-search-input,
-.foogallery-search-input {
+.picture-search-input {
 	flex: 1;
 	min-width: 200px;
 	padding: 0.5rem 1rem;
@@ -27,20 +24,17 @@
 	transition: border-color 0.3s ease;
 }
 
-.gallery-search-input:focus,
-.foogallery-search-input:focus {
+.picture-search-input:focus {
 	outline: none;
 	border-color: #0073aa;
 	box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.1);
 }
 
-.gallery-search-form.active .gallery-search-input,
-.foogallery-search-form.active .foogallery-search-input {
+.picture-search-form.active .picture-search-input {
 	border-color: #0073aa;
 }
 
-.gallery-search-button,
-.foogallery-search-button {
+.picture-search-button {
 	padding: 0.5rem 1.5rem;
 	background-color: #0073aa;
 	color: white;
@@ -52,62 +46,52 @@
 	white-space: nowrap;
 }
 
-.gallery-search-button:hover,
-.foogallery-search-button:hover {
+.picture-search-button:hover {
 	background-color: #005a87;
 }
 
-.gallery-search-button:active,
-.foogallery-search-button:active {
+.picture-search-button:active {
 	background-color: #004a6b;
 }
 
-.gallery-search-button:disabled,
-.foogallery-search-button:disabled {
+.picture-search-button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
 
 /* Responsive design */
 @media (max-width: 600px) {
-	.gallery-search-wrapper,
-	.foogallery-search-wrapper {
+	.picture-search-wrapper {
 		flex-direction: column;
 	}
 
-	.gallery-search-input,
-	.foogallery-search-input {
+	.picture-search-input {
 		min-width: 100%;
 	}
 
-	.gallery-search-button,
-	.foogallery-search-button {
+	.picture-search-button {
 		width: 100%;
 	}
 }
 
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
-	.gallery-search-input,
-	.foogallery-search-input {
+	.picture-search-input {
 		background-color: #1e1e1e;
 		color: #fff;
 		border-color: #444;
 	}
 
-	.gallery-search-input:focus,
-	.foogallery-search-input:focus {
+	.picture-search-input:focus {
 		border-color: #4f94d4;
 		box-shadow: 0 0 0 2px rgba(79, 148, 212, 0.1);
 	}
 
-	.gallery-search-button,
-	.foogallery-search-button {
+	.picture-search-button {
 		background-color: #4f94d4;
 	}
 
-	.gallery-search-button:hover,
-	.foogallery-search-button:hover {
+	.picture-search-button:hover {
 		background-color: #3d6fa1;
 	}
 }

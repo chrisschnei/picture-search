@@ -2,7 +2,7 @@ const assert = require( 'node:assert/strict' );
 const fs = require( 'node:fs' );
 const vm = require( 'node:vm' );
 
-const script = fs.readFileSync( __dirname + '/../assets/js/gallery-search.js', 'utf8' );
+const script = fs.readFileSync( __dirname + '/../assets/js/picture-search.js', 'utf8' );
 
 function run( query, readyAfter = 0, translations = {} ) {
 	let clicks = [];

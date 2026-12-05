@@ -28,8 +28,8 @@ function esc_html( $text ) { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8'
 function esc_url( $url ) { return $url; }
 function home_url( $path ) { return 'https://example.test' . $path; }
 
-require dirname( __DIR__ ) . '/gallery-search.php';
-require dirname( __DIR__ ) . '/includes/class-gallery-search.php';
+require dirname( __DIR__ ) . '/picture-search.php';
+require dirname( __DIR__ ) . '/includes/class-picture-search.php';
 
 function expect( $condition, $message ) {
 	if ( ! $condition ) {
